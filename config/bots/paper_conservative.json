@@ -1,0 +1,7 @@
+{
+  "add_config_files": ["../base.json", "../profiles/conservative.json"],
+  "bot_name": "paper_conservative",
+  "dry_run_wallet": 100,
+  "available_capital": 100,
+  "traderito": {"live": false, "max_capital": 200}
+}

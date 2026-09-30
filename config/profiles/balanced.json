@@ -1,0 +1,31 @@
+{
+  "max_open_trades": 3,
+  "pairlists": [
+    {
+      "method": "VolumePairList",
+      "number_assets": 5,
+      "sort_key": "quoteVolume",
+      "refresh_period": 86400
+    },
+    {
+      "method": "AgeFilter",
+      "min_days_listed": 30
+    }
+  ],
+  "traderito": {
+    "profile": "balanced",
+    "max_leverage": 1.5,
+    "risk_per_trade": 0.01,
+    "daily_loss": 0.05,
+    "drawdown_soft": 0.1,
+    "drawdown_hard": 0.15,
+    "liquidation_buffer": 0.3,
+    "backtest_pairs": [
+      "BTC/USDC:USDC",
+      "ETH/USDC:USDC",
+      "HYPE/USDC:USDC",
+      "ZEC/USDC:USDC",
+      "NEAR/USDC:USDC"
+    ]
+  }
+}

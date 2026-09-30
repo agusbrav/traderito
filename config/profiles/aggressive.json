@@ -1,0 +1,46 @@
+{
+  "max_open_trades": 4,
+  "pairlists": [
+    {
+      "method": "VolumePairList",
+      "number_assets": 20,
+      "sort_key": "quoteVolume",
+      "refresh_period": 86400
+    },
+    {
+      "method": "AgeFilter",
+      "min_days_listed": 30
+    }
+  ],
+  "traderito": {
+    "profile": "aggressive",
+    "max_leverage": 2,
+    "risk_per_trade": 0.015,
+    "daily_loss": 0.08,
+    "drawdown_soft": 0.15,
+    "drawdown_hard": 0.25,
+    "liquidation_buffer": 0.2,
+    "backtest_pairs": [
+      "BTC/USDC:USDC",
+      "ETH/USDC:USDC",
+      "HYPE/USDC:USDC",
+      "ZEC/USDC:USDC",
+      "NEAR/USDC:USDC",
+      "SOL/USDC:USDC",
+      "LIT/USDC:USDC",
+      "PUMP/USDC:USDC",
+      "ENA/USDC:USDC",
+      "XRP/USDC:USDC",
+      "WLD/USDC:USDC",
+      "AAVE/USDC:USDC",
+      "SUI/USDC:USDC",
+      "ONDO/USDC:USDC",
+      "PONS/USDC:USDC",
+      "UNI/USDC:USDC",
+      "ZRO/USDC:USDC",
+      "XPL/USDC:USDC",
+      "TAO/USDC:USDC",
+      "LINK/USDC:USDC"
+    ]
+  }
+}

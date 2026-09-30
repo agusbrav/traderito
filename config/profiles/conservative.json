@@ -1,0 +1,15 @@
+{
+  "max_open_trades": 2,
+  "exchange": {"pair_whitelist": ["BTC/USDC:USDC", "ETH/USDC:USDC"]},
+  "pairlists": [{"method": "StaticPairList"}],
+  "traderito": {
+    "profile": "conservative",
+    "max_leverage": 1,
+    "risk_per_trade": 0.005,
+    "daily_loss": 0.03,
+    "drawdown_soft": 0.06,
+    "drawdown_hard": 0.10,
+    "liquidation_buffer": null,
+    "backtest_pairs": ["BTC/USDC:USDC", "ETH/USDC:USDC"]
+  }
+}
