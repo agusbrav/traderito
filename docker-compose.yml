@@ -1,0 +1,13 @@
+x-freqtrade: &freqtrade
+  build: .
+  image: traderito-ft:2026.9
+  volumes:
+    - .:/traderito
+  working_dir: /traderito
+  environment:
+    PYTHONPATH: /traderito/user_data/strategies:/traderito/scripts
+
+services:
+  ft:
+    <<: *freqtrade
+    profiles: ["tools"]
