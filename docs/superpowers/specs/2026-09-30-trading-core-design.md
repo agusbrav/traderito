@@ -63,9 +63,9 @@ One Docker Compose file, identical on the Mac and the VPS.
 
 **Supervisor.** A small Python service with its own container, database and Telegram token. It is split into a pure rules module (snapshot in, list of actions out) and a thin IO loop (fetch snapshot, execute actions, log).
 
-**Candle recorder.** A daily `freqtrade download-data` job for Hyperliquid that appends candles, so history grows past the 5000 candle API limit.
+**Candle recorder.** A daily job that appends Hyperliquid candles and funding rates, so history grows past the 5000 candle API limit. `freqtrade download-data` refuses Hyperliquid, so the job calls Freqtrade's own downloader directly (`scripts/fetch_hyperliquid.py`). A first full fetch saturates Hyperliquid's per IP rate limit for minutes, so on a host running bots only the daily increments run.
 
-**Config layering.** Freqtrade merges several config files: `config/base.json` + `config/profiles/<profile>.json` + `config/bots/<name>.json`. Secrets come only from a gitignored `.env`.
+**Config layering.** Each bot file includes its base and profile through Freqtrade's `add_config_files`: `config/base.json` + `config/profiles/<profile>.json` + `config/bots/<name>.json`, with the bot file winning. Bot secrets (wallet keys, Telegram, API server) come from a gitignored `secrets/<name>.json` added at run time; Freqtrade lowercases environment variable keys, so Hyperliquid's `walletAddress` and `privateKey` cannot come from `.env`. The supervisor reads its own secrets from a gitignored `.env`.
 
 ```
 traderito/
@@ -74,8 +74,11 @@ traderito/
   config/profiles/{conservative,balanced,aggressive}.json
   config/bots/<name>.json
   user_data/strategies/trend_v1.py
+  config/backtest/       (overlays: Hyperliquid, Binance, bias checks)
+  scripts/               (data fetch, walk forward, holdout, bias checks)
   supervisor/            (rules, IO loop, tests)
   docs/gates.md          (promotion log)
+  secrets/<name>.json    (gitignored)
   .env                   (gitignored)
 ```
 
@@ -189,16 +192,19 @@ Deliberately simple. It is the baseline that any later strategy or model must be
 ## 10. Universe
 
 - Conservative uses a fixed pair list.
-- Balanced and aggressive use Freqtrade's volume pair list plus its built in filters (minimum listing age, volatility, price), refreshed daily.
+- Balanced and aggressive use Freqtrade's volume pair list plus a minimum listing age filter, refreshed daily. More filters (volatility, price) get added when a backtest or paper run shows a reason. Verified on 2026-09-30 that the volume pair list resolves on Hyperliquid.
+- Hyperliquid also lists HIP 3 builder markets (stocks, commodities, named like `XYZ-SP500`). A blacklist of every pair with a dash in its base keeps the bots on crypto.
 - Trend selection needs no extra code: only liquid coins reach the strategy, and the strategy only enters coins that are breaking out.
 - Future monitors feed the remote pair list.
 
 ## 11. Backtesting protocol
 
-- **Data:** Hyperliquid candles and funding for the full available window (about 2.3 years at 4h, about 7 months at 1h), plus Binance futures history for the majors as a longer cross check.
+- **Data:** Hyperliquid candles and funding for the full available window (about 2.3 years at 4h, about 7 months at 1h), plus Binance futures history (BTC, ETH, SOL, XRP, DOGE, BNB) back to 2021.
 - **Costs:** Hyperliquid taker fee plus a slippage buffer of 0.05% per side initially, recalibrated from paper and live fills. Funding is charged on every open position.
-- **Lookahead:** Freqtrade's `lookahead-analysis` and `recursive-analysis` run on every strategy change.
-- **Split:** walk forward on the older data. The most recent 6 months form a frozen holdout. Its date range is recorded before any tuning starts and it is evaluated once.
+- **Lookahead:** Freqtrade's `lookahead-analysis` and `recursive-analysis` run on every strategy change, on a Binance window before the holdout.
+- **Parameter selection:** walk forward on the Binance majors (12 month train, 6 month test windows), because Hyperliquid's 1h history is too short and volume pair lists cannot run in backtests. Parameters are shared by all profiles; profiles differ in risk and universe.
+- **Holdout:** the most recent 5 months on Hyperliquid, 2026-05-01 to 2026-10-01, run once per profile with each variant's latest walk forward parameters. Five and not six months because Hyperliquid serves 5000 1h candles and the 4h trend needs 850 of them as warmup. Recorded in `docs/backtests/holdout.json` before any tuning. Disclosure: a smoke backtest with untuned default parameters touched this window on 2026-09-30 while planning.
+- **Universe bias:** backtests use a fixed pair list per profile (the volume ranking of 2026-09-30), so they carry survivorship bias; paper trading is the unbiased check.
 - **Baselines:** BTC buy and hold, and not trading.
 - **Gate to paper:** profitable on the holdout after costs, max drawdown inside the profile's hard limit, and at least 100 trades across all out of sample windows.
 
@@ -209,7 +215,7 @@ Deliberately simple. It is the baseline that any later strategy or model must be
 **Secrets and access.**
 
 - Only API wallets live on the server: two per trading wallet, one for the bot and one for the supervisor. They can trade but not withdraw. The master wallet key never touches the server.
-- Keys, Telegram tokens and REST passwords live in `.env` (gitignored, mode 600).
+- Bot keys, Telegram tokens and REST passwords live in `secrets/<name>.json`; supervisor secrets live in `.env`. Both are gitignored, mode 600.
 - REST API and FreqUI bind to localhost and are reached over an SSH tunnel. The firewall only allows SSH with key auth.
 - Telegram commands are accepted only from the operator's user ID, for bots and supervisor alike.
 
@@ -267,10 +273,14 @@ The code enforces these, and tests fail if any path skips them:
 
 ## 15. To verify during implementation
 
-These are assumptions the plan must check early, with a fallback if they fail:
+Resolved while planning (2026-09-30, Freqtrade 2026.9):
 
-- Freqtrade's volume pair list works on Hyperliquid (it depends on ticker volume data). Fallback: a fixed list per profile.
-- Freqtrade REST endpoints for block entries, partial force exit and blacklist edits behave as the ladder needs. Fallback: the supervisor's direct path.
-- Freqtrade downloads Hyperliquid funding history for backtests. Fallback: funding from Hyperliquid's API fetched by a small script.
+- The volume pair list works on Hyperliquid (HIP 3 markets need the blacklist above).
+- Funding history downloads through Freqtrade's downloader called directly; `download-data` itself refuses Hyperliquid.
+- A dry run bot starts on Hyperliquid without wallet keys.
+
+Still open, each with a fallback:
+
+- Freqtrade REST endpoints for block entries, partial force exit and blacklist edits behave as the ladder needs (supervisor plan). Fallback: the supervisor's direct path.
 - Hyperliquid subaccount eligibility for this account. Fallback: separate wallets.
 - The number of API wallets Hyperliquid allows per account covers two per trading wallet.
