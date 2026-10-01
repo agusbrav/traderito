@@ -1,0 +1,392 @@
+{
+  "TrendV1": [
+    {
+      "test_start": "2022-01-01",
+      "test_end": "2022-07-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.13524331959999997,
+        "max_drawdown_account": 0.24885122330400772,
+        "total_trades": 285,
+        "profit_factor": 0.8258235654504501,
+        "calmar": -5.736459074038274
+      }
+    },
+    {
+      "test_start": "2022-07-01",
+      "test_end": "2023-01-01",
+      "params": {
+        "trend_len": 50,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.4168234484999999,
+        "max_drawdown_account": 0.43289064572777236,
+        "total_trades": 347,
+        "profit_factor": 0.5690395395174067,
+        "calmar": -9.997756387790595
+      }
+    },
+    {
+      "test_start": "2023-01-01",
+      "test_end": "2023-07-01",
+      "params": {
+        "trend_len": 100,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.49044532279999997,
+        "max_drawdown_account": 0.5218973346115828,
+        "total_trades": 391,
+        "profit_factor": 0.5356057505596832,
+        "calmar": -9.919125283876859
+      }
+    },
+    {
+      "test_start": "2023-07-01",
+      "test_end": "2024-01-01",
+      "params": {
+        "trend_len": 100,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.1943936787,
+        "max_drawdown_account": 0.24003809409999988,
+        "total_trades": 222,
+        "profit_factor": 0.7210463154742602,
+        "calmar": -8.408733293275839
+      }
+    },
+    {
+      "test_start": "2024-01-01",
+      "test_end": "2024-07-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.29198961230000003,
+        "max_drawdown_account": 0.29935083172650484,
+        "total_trades": 192,
+        "profit_factor": 0.5159146762128187,
+        "calmar": -10.239104526605528
+      }
+    },
+    {
+      "test_start": "2024-07-01",
+      "test_end": "2025-01-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.030453313400000005,
+        "max_drawdown_account": 0.17376730755812045,
+        "total_trades": 205,
+        "profit_factor": 0.9551001269463503,
+        "calmar": -1.8196802821833433
+      }
+    },
+    {
+      "test_start": "2025-01-01",
+      "test_end": "2025-07-01",
+      "params": {
+        "trend_len": 100,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": 0.014997564300000014,
+        "max_drawdown_account": 0.1587033169476858,
+        "total_trades": 214,
+        "profit_factor": 1.019455881001608,
+        "calmar": 0.9974763012708138
+      }
+    },
+    {
+      "test_start": "2025-07-01",
+      "test_end": "2026-01-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.13548581540000004,
+        "max_drawdown_account": 0.22608625164015825,
+        "total_trades": 213,
+        "profit_factor": 0.8070895142083401,
+        "calmar": -6.22226187238073
+      }
+    }
+  ],
+  "TrendV1Pure4h": [
+    {
+      "test_start": "2022-01-01",
+      "test_end": "2022-07-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 40,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": 0.05215864580000001,
+        "max_drawdown_account": 0.04600149318440132,
+        "total_trades": 65,
+        "profit_factor": 1.3188862634019416,
+        "calmar": 11.968018055497543
+      }
+    },
+    {
+      "test_start": "2022-07-01",
+      "test_end": "2023-01-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.02191704700000001,
+        "max_drawdown_account": 0.13864476320000008,
+        "total_trades": 98,
+        "profit_factor": 0.9258569493401313,
+        "calmar": -1.6413725944033224
+      }
+    },
+    {
+      "test_start": "2023-01-01",
+      "test_end": "2023-07-01",
+      "params": {
+        "trend_len": 50,
+        "breakout_len": 40,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.01811454559999999,
+        "max_drawdown_account": 0.12435280291887513,
+        "total_trades": 82,
+        "profit_factor": 0.929781833673568,
+        "calmar": -1.537587086628823
+      }
+    },
+    {
+      "test_start": "2023-07-01",
+      "test_end": "2024-01-01",
+      "params": {
+        "trend_len": 50,
+        "breakout_len": 40,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": 0.001789085699999995,
+        "max_drawdown_account": 0.10062748834911715,
+        "total_trades": 86,
+        "profit_factor": 1.0067873937354899,
+        "calmar": 0.18460485595792706
+      }
+    },
+    {
+      "test_start": "2024-01-01",
+      "test_end": "2024-07-01",
+      "params": {
+        "trend_len": 50,
+        "breakout_len": 40,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.0563172024,
+        "max_drawdown_account": 0.07798602755735866,
+        "total_trades": 71,
+        "profit_factor": 0.7295439285070948,
+        "calmar": -7.580525589691919
+      }
+    },
+    {
+      "test_start": "2024-07-01",
+      "test_end": "2025-01-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": 0.024804078600000015,
+        "max_drawdown_account": 0.0483078095432537,
+        "total_trades": 63,
+        "profit_factor": 1.129648123479718,
+        "calmar": 5.3313152356231095
+      }
+    },
+    {
+      "test_start": "2025-01-01",
+      "test_end": "2025-07-01",
+      "params": {
+        "trend_len": 100,
+        "breakout_len": 40,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.025866851399999984,
+        "max_drawdown_account": 0.06016748558144464,
+        "total_trades": 80,
+        "profit_factor": 0.8735731391656103,
+        "calmar": -4.5378440117439665
+      }
+    },
+    {
+      "test_start": "2025-07-01",
+      "test_end": "2026-01-01",
+      "params": {
+        "trend_len": 50,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": 0.1323099435,
+        "max_drawdown_account": 0.14056483199287806,
+        "total_trades": 129,
+        "profit_factor": 1.3718473561797242,
+        "calmar": 9.773371682315862
+      }
+    }
+  ],
+  "TrendV1Pure1h": [
+    {
+      "test_start": "2022-01-01",
+      "test_end": "2022-07-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.12126237830000001,
+        "max_drawdown_account": 0.2337394809932443,
+        "total_trades": 304,
+        "profit_factor": 0.8482219173419513,
+        "calmar": -5.475980131511984
+      }
+    },
+    {
+      "test_start": "2022-07-01",
+      "test_end": "2023-01-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.3668433393,
+        "max_drawdown_account": 0.39932538539999984,
+        "total_trades": 337,
+        "profit_factor": 0.5874471246761219,
+        "calmar": -9.538549280793843
+      }
+    },
+    {
+      "test_start": "2023-01-01",
+      "test_end": "2023-07-01",
+      "params": {
+        "trend_len": 100,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.5065477331,
+        "max_drawdown_account": 0.5382224285297744,
+        "total_trades": 433,
+        "profit_factor": 0.5318661394846412,
+        "calmar": -9.934052297612832
+      }
+    },
+    {
+      "test_start": "2023-07-01",
+      "test_end": "2024-01-01",
+      "params": {
+        "trend_len": 100,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.2339434996,
+        "max_drawdown_account": 0.2758045437999999,
+        "total_trades": 253,
+        "profit_factor": 0.684016489995589,
+        "calmar": -8.807206408939253
+      }
+    },
+    {
+      "test_start": "2024-01-01",
+      "test_end": "2024-07-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.314369575,
+        "max_drawdown_account": 0.3214981088345225,
+        "total_trades": 215,
+        "profit_factor": 0.4964520669772802,
+        "calmar": -10.264484177555074
+      }
+    },
+    {
+      "test_start": "2024-07-01",
+      "test_end": "2025-01-01",
+      "params": {
+        "trend_len": 50,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.2422017844000001,
+        "max_drawdown_account": 0.324743855467294,
+        "total_trades": 433,
+        "profit_factor": 0.8015055916309879,
+        "calmar": -7.743993953410289
+      }
+    },
+    {
+      "test_start": "2025-01-01",
+      "test_end": "2025-07-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": 0.052266946300000006,
+        "max_drawdown_account": 0.14408911465496924,
+        "total_trades": 206,
+        "profit_factor": 1.0730319856509818,
+        "calmar": 3.828809965483995
+      }
+    },
+    {
+      "test_start": "2025-07-01",
+      "test_end": "2026-01-01",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "test": {
+        "profit_total": -0.15292522939999997,
+        "max_drawdown_account": 0.22347709695581516,
+        "total_trades": 232,
+        "profit_factor": 0.788403318565878,
+        "calmar": -7.1051741776460595
+      }
+    }
+  ]
+}
