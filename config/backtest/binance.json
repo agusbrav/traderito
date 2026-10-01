@@ -1,0 +1,13 @@
+{
+  "exchange": {
+    "name": "binance",
+    "pair_whitelist": ["BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "XRP/USDT:USDT", "DOGE/USDT:USDT", "BNB/USDT:USDT"],
+    "pair_blacklist": []
+  },
+  "stake_currency": "USDT",
+  "pairlists": [{"method": "StaticPairList"}],
+  "fee": 0.001,
+  "traderito": {
+    "backtest_pairs": ["BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "XRP/USDT:USDT", "DOGE/USDT:USDT", "BNB/USDT:USDT"]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "start": "20260501",
+  "end": "20261001",
+  "recorded": "2026-09-30",
+  "note": "Most recent five months on Hyperliquid. Five and not six because Hyperliquid serves 5000 1h candles and the 4h trend needs 850 of them as warmup. A smoke backtest with untuned default parameters (conservative profile, BTC and ETH) touched this window on 2026-09-30 while planning; no tuning has used it."
+}
