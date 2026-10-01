@@ -1,0 +1,193 @@
+{
+  "holdout": {
+    "start": "20260501",
+    "end": "20261001",
+    "recorded": "2026-09-30",
+    "note": "Most recent five months on Hyperliquid. Five and not six because Hyperliquid serves 5000 1h candles and the 4h trend needs 850 of them as warmup. A smoke backtest with untuned default parameters (conservative profile, BTC and ETH) touched this window on 2026-09-30 while planning; no tuning has used it."
+  },
+  "btc_buy_and_hold": 0.08447506357361556,
+  "rows": [
+    {
+      "profile": "conservative",
+      "variant": "TrendV1",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "stats": {
+        "profit_total": -0.04169172389999999,
+        "max_drawdown_account": 0.06152201853828266,
+        "total_trades": 78,
+        "profit_factor": 0.7023369208890192,
+        "calmar": -8.517695709800643
+      },
+      "oos_trades": 2147,
+      "failures": [
+        "not profitable after costs"
+      ]
+    },
+    {
+      "profile": "conservative",
+      "variant": "TrendV1Pure4h",
+      "params": {
+        "trend_len": 50,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "stats": {
+        "profit_total": 0.0176873131,
+        "max_drawdown_account": 0.02622069498584427,
+        "total_trades": 30,
+        "profit_factor": 1.2912043608301895,
+        "calmar": 8.478528989763857
+      },
+      "oos_trades": 704,
+      "failures": []
+    },
+    {
+      "profile": "conservative",
+      "variant": "TrendV1Pure1h",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "stats": {
+        "profit_total": -0.051548632200000014,
+        "max_drawdown_account": 0.07330735981329117,
+        "total_trades": 86,
+        "profit_factor": 0.6556319460917088,
+        "calmar": -8.83837475055353
+      },
+      "oos_trades": 2499,
+      "failures": [
+        "not profitable after costs"
+      ]
+    },
+    {
+      "profile": "balanced",
+      "variant": "TrendV1",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "stats": {
+        "profit_total": -0.09033971300000003,
+        "max_drawdown_account": 0.2184060791596073,
+        "total_trades": 180,
+        "profit_factor": 0.8453859766183479,
+        "calmar": -5.198964217497845
+      },
+      "oos_trades": 2249,
+      "failures": [
+        "not profitable after costs",
+        "drawdown at or above the hard limit"
+      ]
+    },
+    {
+      "profile": "balanced",
+      "variant": "TrendV1Pure4h",
+      "params": {
+        "trend_len": 50,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "stats": {
+        "profit_total": -0.02926870910000001,
+        "max_drawdown_account": 0.11068474484646579,
+        "total_trades": 84,
+        "profit_factor": 0.8963254921044314,
+        "calmar": -3.32367571820314
+      },
+      "oos_trades": 758,
+      "failures": [
+        "not profitable after costs"
+      ]
+    },
+    {
+      "profile": "balanced",
+      "variant": "TrendV1Pure1h",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "stats": {
+        "profit_total": -0.09578151890000003,
+        "max_drawdown_account": 0.22602374306010797,
+        "total_trades": 192,
+        "profit_factor": 0.8401726842850749,
+        "calmar": -5.326359815434205
+      },
+      "oos_trades": 2605,
+      "failures": [
+        "not profitable after costs",
+        "drawdown at or above the hard limit"
+      ]
+    },
+    {
+      "profile": "aggressive",
+      "variant": "TrendV1",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "stats": {
+        "profit_total": -0.3015530973,
+        "max_drawdown_account": 0.49191009235543093,
+        "total_trades": 418,
+        "profit_factor": 0.8361095550232651,
+        "calmar": -7.705146578169456
+      },
+      "oos_trades": 2487,
+      "failures": [
+        "not profitable after costs",
+        "drawdown at or above the hard limit"
+      ]
+    },
+    {
+      "profile": "aggressive",
+      "variant": "TrendV1Pure4h",
+      "params": {
+        "trend_len": 50,
+        "breakout_len": 20,
+        "atr_mult": 4.0
+      },
+      "stats": {
+        "profit_total": 0.13098972150000002,
+        "max_drawdown_account": 0.2625352233071134,
+        "total_trades": 166,
+        "profit_factor": 1.1421519169740877,
+        "calmar": 6.271226459970564
+      },
+      "oos_trades": 840,
+      "failures": [
+        "drawdown at or above the hard limit"
+      ]
+    },
+    {
+      "profile": "aggressive",
+      "variant": "TrendV1Pure1h",
+      "params": {
+        "trend_len": 200,
+        "breakout_len": 60,
+        "atr_mult": 4.0
+      },
+      "stats": {
+        "profit_total": -0.2740251963,
+        "max_drawdown_account": 0.45971554390203034,
+        "total_trades": 456,
+        "profit_factor": 0.8564512433997111,
+        "calmar": -7.492110143899177
+      },
+      "oos_trades": 2869,
+      "failures": [
+        "not profitable after costs",
+        "drawdown at or above the hard limit"
+      ]
+    }
+  ]
+}
