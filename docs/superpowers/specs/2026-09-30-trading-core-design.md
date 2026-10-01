@@ -97,10 +97,12 @@ Each bot holds its own trade key, so the supervisor cannot block an order before
 | Deposits, withdrawals and transfers | Hyperliquid ledger | n/a |
 | Bot alive, last candle processed, open trades, live config | Bot REST API | Bot REST API |
 
+Paper equity is the bot's `available_capital` plus its profit including open trades (`/profit`), since `/balance` only counts realized profit. Live wallets must be standard Hyperliquid accounts (mode `default`): unified and portfolio margin accounts keep collateral on the spot side, so the supervisor treats their equity as unknown and only alerts. The supervisor reads each bot's API credentials and wallet address from that bot's `secrets/<name>.json`.
+
 ### 6.3 Definitions
 
 - **Equity:** account value marked to market, including unrealized PnL.
-- **Peak equity:** highest equity seen. A deposit of D raises the peak by D; a withdrawal of W lowers it by W. Transfers never count as PnL.
+- **Peak equity:** highest equity seen. A deposit of D raises the peak by D; a withdrawal of W lowers it by W. Transfers never count as PnL. Recognized ledger types: deposit, withdraw, accountClassTransfer, subAccountTransfer, internalTransfer, send, vaultDeposit, vaultWithdraw, vaultDistribution (spot only types are ignored). An unrecognized type rebases the peak and the day's start to current equity and alerts. The ledger cursor is persisted, so transfers made while the supervisor or the bot is down still count.
 - **Drawdown:** (peak equity minus equity) / peak equity. Tracked per bot and for the whole portfolio.
 - **Daily loss:** loss versus equity at 00:00 UTC, adjusted for transfers during the day.
 - **Effective leverage:** sum of absolute position notional at mark price / equity.
@@ -109,12 +111,12 @@ Each bot holds its own trade key, so the supervisor cannot block an order before
 ### 6.4 Action ladder
 
 0. **Alert:** Telegram message only.
-1. **Block entries:** the bot stops opening trades but keeps managing exits and stops.
+1. **Block entries:** the bot stops opening trades but keeps managing exits and stops (Freqtrade's `/stopbuy` pauses the trader; `/start` resumes it).
 2. **Block a coin:** add the coin to the bot's blacklist.
-3. **Deleverage:** partial exits through the bot, largest notional first, until back under the limit.
+3. **Deleverage:** partial exits through the bot, largest notional first, until back under the limit. When several rules cut the same position the largest cut wins. If Freqtrade refuses a cut because the remainder would fall below the exchange minimum, the whole trade is closed instead.
 4. **Flatten via the bot:** exit everything through the bot, then stop the bot.
 5. **Flatten directly:** the supervisor uses its own API wallet for that trading wallet to cancel orders and close positions. It can only send reduce only orders; this is enforced in code and tested. Used only when the bot does not respond.
-6. **Lock:** the bot is marked locked. If it restarts and trades, it is stopped again. Only `/unlock <bot>` from the operator's Telegram user ID clears it.
+6. **Lock:** the bot is marked locked. If it restarts and trades, it is stopped again. Only `/unlock <bot>` from the operator's Telegram user ID clears it, and it also resets the peak to the next poll's equity.
 
 ### 6.5 Triggers per bot
 
@@ -147,11 +149,11 @@ Config drift checks at least: `dry_run`, strategy name, exchange, trading mode (
 
 ### 6.7 Operator commands (supervisor Telegram)
 
-`/status`, `/pause <bot>` (block entries), `/resume <bot>`, `/flatten <bot>`, `/killall`, `/unlock <bot>`. The last three require a second confirming message. Commands from any other Telegram user ID are ignored.
+`/status`, `/pause <bot>` (block entries), `/resume <bot>`, `/flatten <bot>`, `/killall`, `/unlock <bot>`, `/rebase <bot>` (reset the peak after a manual transfer). `/flatten`, `/killall` and `/unlock` only run when repeated with the word `confirm` (for example `/flatten paper_balanced confirm`). Commands from any other Telegram user ID are ignored. `/resume` never overrides a pause the supervisor's own limits still require.
 
 ### 6.8 Heartbeat and audit
 
-The supervisor pings a free external heartbeat service once a minute, so its own death produces a notification. Every action is logged to its database with the reason and the numbers that triggered it. A daily Telegram summary reports per bot equity, PnL, fees, trades and supervisor actions.
+The supervisor pings a free external heartbeat service once a minute, so its own death produces a notification. Every action is logged to its database with its reason and result. A daily Telegram summary reports per bot state, equity, drawdown, positions and the number of supervisor actions. Repeated alerts and repeated failures are held back for 30 minutes. A Telegram or heartbeat outage never stops a supervision cycle.
 
 ## 7. Risk profiles
 
@@ -278,9 +280,9 @@ Resolved while planning (2026-09-30, Freqtrade 2026.9):
 - The volume pair list works on Hyperliquid (HIP 3 markets need the blacklist above).
 - Funding history downloads through Freqtrade's downloader called directly; `download-data` itself refuses Hyperliquid.
 - A dry run bot starts on Hyperliquid without wallet keys.
+- Freqtrade's REST API covers the ladder: `/stopbuy` and `/start`, partial `/forceexit`, blacklist add and delete, `/stop`. `/reload_config` takes the API offline for seconds, so the supervisor never uses it.
 
 Still open, each with a fallback:
 
-- Freqtrade REST endpoints for block entries, partial force exit and blacklist edits behave as the ladder needs (supervisor plan). Fallback: the supervisor's direct path.
 - Hyperliquid subaccount eligibility for this account. Fallback: separate wallets.
 - The number of API wallets Hyperliquid allows per account covers two per trading wallet.
